@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum starts at degree zero and includes degrees zero and one. The later positive-index parity claim begins at degree one.",
+      "clause": "integer-series-and-coefficients",
+      "conclusion": "Every coefficient in the normalization, the diagonal equation and the oddness claim is formed in the integer coefficient ring of the specified series.",
+      "definitions": "The frozen sum is an ordinary formal series with integer coefficients. The Lean term coeff j A means a(j), or the coefficient of x to the jth power.",
+      "dependencies": "The target uses Mathlib PowerSeries and integer coefficients. The prior solution works with the same type via generatingSeries defined as mk a.",
+      "hypotheses": "The subsequent implications select exactly the normalized series satisfying the diagonal identity. Formal series arithmetic requires no analytic convergence hypothesis.",
+      "nonvacuity": "The pinned generating_equation gives an integer series with these initial coefficients and the required diagonal identity, furnishing an actual instance.",
+      "quantifiers": "The outer binder covers every integer formal power series. The later natural-number binders supply the degree indices for this same series.",
+      "scope_and_credit": "OEIS A397244 FORMULA introduces the ordinary generating series of Hanna’s integer sequence. The formal series and coefficient notation express that same object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal equation starts at degree two. Degree one is fixed by normalization and is included in the later parity equivalence.",
+      "clause": "normalization",
+      "conclusion": "The normalization supplies precisely the two initial values of the sequence. The target retains both values as premises of the parity implication.",
+      "definitions": "Here a(0) is the constant coefficient and a(1) is the coefficient of x. Both have the integer value one in the OEIS example.",
+      "dependencies": "The EXAMPLE starts with 1 + x and the PARI vector starts with the two entries 1, 1. Lean represents these values by coeff 0 and coeff 1.",
+      "hypotheses": "Lean treats both equalities as hypotheses. Under them, it also requires the later diagonal identity before reaching the parity conclusion.",
+      "nonvacuity": "The two coefficient equalities and the diagonal condition hold simultaneously for generatingSeries by generating_equation at the pinned revision.",
+      "quantifiers": "The two coefficient assumptions concern the same universally quantified series A and prescribe its first two fixed degrees independently of n.",
+      "scope_and_credit": "The normalization is part of the OEIS A397244 series specification supported by EXAMPLE and PROG. It adds no further restriction to the recorded sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No equation is imposed at degrees zero and one. Degree two is the first required instance, also illustrated explicitly in the OEIS EXAMPLE.",
+      "clause": "defining-diagonal",
+      "conclusion": "The Lean equality keeps the source ordering. Multiplier 2n times the even power diagonal equals multiplier 2n-1 times the odd power diagonal.",
+      "definitions": "Both sides extract the degree-n coefficient of a formal power. The natural exponents are 2n and 2n+1 and the integer multipliers are 2n and 2n-1.",
+      "dependencies": "This row uses ordinary power series powers and coefficient extraction over the integers. OEIS NAME and FORMULA (1) supply the identity.",
+      "hypotheses": "The two initial coefficients are fixed at one, and this same series is required to satisfy the displayed equality at each eligible natural index.",
+      "nonvacuity": "The pinned generating_equation realizes all these instances on a normalized integer series. The theorem generating_unique identifies any other witness.",
+      "quantifiers": "One hypothesis universally quantifies over n in the natural numbers subject to 1 < n. It applies to every degree from two onward.",
+      "scope_and_credit": "The identity specifies Hanna’s sequence A397244. FORMULA (2) through (4) concern other representations and impose no additional target premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is Fibbinary and yields n = 1. An even positive index cannot equal 2f + 1, including the first such index n = 2.",
+      "clause": "fibbinary-witness",
+      "conclusion": "The witness gives exactly n = 2f + 1. Replacing A003714(k) by its Fibbinary value f preserves the possible witnesses as k runs over its full range.",
+      "definitions": "The bit of the right shift f >>> 1 at position i comes from position i+1 of f. The AND is zero exactly when no adjacent bits are both one.",
+      "dependencies": "OEIS COMMENTS links A003714 and specifies its Fibbinary range. The archive records the bitwise predicate used in the pinned parity theorem.",
+      "hypotheses": "There is no extra premise on f. The existential asks for a nonnegative f with the Fibbinary property and the displayed equality at the same n.",
+      "nonvacuity": "The witness set includes f = 0, and a(1) = 1 supplies the matching odd coefficient at n = 1 for the normalized series.",
+      "quantifiers": "The existential witness f is a natural number, including zero. It can vary with each positive n bound in the target conclusion.",
+      "scope_and_credit": "The range formulation belongs to the first A397244 COMMENTS conjecture. The same Fibbinary predicate can occur in distinct OEIS problems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion includes n = 1 with f = 0. It excludes n = 0 even though a(0) = 1, and forces every positive even-index coefficient to be even.",
+      "clause": "positive-index-parity",
+      "conclusion": "The iff in COMMENTS and the Lean biconditional each require both directions. Oddness implies the stated support condition and that condition implies oddness.",
+      "definitions": "Odd applies to coeff n A as an integer. The right side asks for a nonnegative integer whose adjacent binary bits never both equal one.",
+      "dependencies": "Use generating_unique to identify A with generatingSeries. The fixed hanna_conjecture_a397244 matches both directions at every positive index.",
+      "hypotheses": "The parity assertion assumes the two initial values and the universal diagonal identity. It needs no assumptions on the growth of a(n).",
+      "nonvacuity": "The pinned existence and uniqueness statements identify the actual normalized series. The archived examples illustrate positive indices without limiting the claim.",
+      "quantifiers": "For every A satisfying the defining hypotheses, the target asserts the equivalence for every natural index n with 0 < n, with a local witness f.",
+      "scope_and_credit": "The first COMMENTS paragraph is credited to Paul D. Hanna through OEIS. TrureTuring supplies the fixed parity proof. The second COMMENTS paragraph has its own limit claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f7ece58c35b386f418e84a0aaa8f888ee28b0d03465584150b2042481f8a3d4",
+  "repository": "lean4human/L4H-20261210-121708-E1D9-HannaA397244FibbinaryParity",
+  "reviewer_operation": "site-review-YQOWaDxWMMSVOcDxkDMBPvzmWhl-pfX8-yCnKnqjywo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry is the original source. COMMENTS first paragraph supplies the entire universal positive-index biconditional. NAME and FORMULA (1) specify the diagonal identity, EXAMPLE and PROG fix both initial values, and the linked A003714 supplies the Fibbinary range. The frozen README and Target.lean together retain the coefficient ring, indexing, both initial values, each power and multiplier, the full Fibbinary witness and both implications. The separate limit claim in the second COMMENTS paragraph has its own coordinate. FORMULA (2) through (4) are stated as identities and the Kotesovec paragraph reports a numerical estimate of the limit.",
+  "source_digest": "9bed3c08167f1269243530f3a7ea534d09795561ac34c45478a3feb7b858083b",
+  "target_id": "proposition"
+}
