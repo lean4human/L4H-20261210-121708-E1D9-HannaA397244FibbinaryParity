@@ -24,6 +24,30 @@
           "value": "该猜想刻画了形式幂级数模 $2$ 后系数非零的所有正次数。这些次数可由每个 Fibbinary 数的二进制展开末尾添上一个 $1$ 得到。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition starts at degree two, parity starts at degree one, and degree zero contributes only its initial coefficient. The witness f = 0 gives degree one.",
+        "correspondence": {
+          "conclusion": "For every positive degree, the integer coefficient is odd exactly when the degree equals twice some natural Fibbinary number plus one.",
+          "correspondence": "The frozen series and hypotheses match the pinned generatingSeries by generating_unique. The parity statement uses the range of A003714 as the natural Fibbinary witnesses.",
+          "definitions": "A is a formal power series over the integers, a(n) is its degree-n coefficient, and Fibbinary means that no adjacent binary bits are both one.",
+          "hypotheses": "Both initial coefficients are one, and the displayed equality holds for every natural degree greater than one with the indicated integer multipliers and natural exponents.",
+          "reviewer": "site-review-YQOWaDxWMMSVOcDxkDMBPvzmWhl-pfX8-yCnKnqjywo",
+          "scope": "The target covers the full first COMMENTS conjecture. The second COMMENTS paragraph on an asymptotic normalized limit is independently recorded. FORMULA (2) through (4) are stated as identities.",
+          "source_statement": "The first COMMENTS paragraph in the fixed OEIS snapshot gives the complete parity biconditional. NAME and FORMULA (1) specify the sequence together with EXAMPLE and PROG."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proposed solution fixes the TrureTuring revision and uses generating_unique, generatingSeries and hanna_conjecture_a397244 with the archived Fibbinary definition.",
+        "domains": "The coefficient ring is the integers, formal series degrees and exponents range over the natural numbers, and Fibbinary witnesses range over the nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "f93a89c25043f5a554d60a54cbacf9889f0970c31245600fb7d0e3fcc70652ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f7ece58c35b386f418e84a0aaa8f888ee28b0d03465584150b2042481f8a3d4"
+        },
+        "nonvacuity": "The pinned generating_equation provides a normalized series satisfying all defining assumptions. The pinned generating_unique says these assumptions identify that series.",
+        "preparer": "site-publication-408d14471e51ba68ddf374df6877eedc9483d240",
+        "reviewer": "site-review-YQOWaDxWMMSVOcDxkDMBPvzmWhl-pfX8-yCnKnqjywo",
+        "source_sha256": "9bed3c08167f1269243530f3a7ea534d09795561ac34c45478a3feb7b858083b",
+        "target_digest": "b9c0fe3dd4a83749b9c7c8ae91c43a04932fda1027d1b19cd1b10aec788655a0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "408d14471e51ba68ddf374df6877eedc9483d240",
         "sha256": "9bed3c08167f1269243530f3a7ea534d09795561ac34c45478a3feb7b858083b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9c0fe3dd4a83749b9c7c8ae91c43a04932fda1027d1b19cd1b10aec788655a0"
     }
   }

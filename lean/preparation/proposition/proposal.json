@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ be the formal power series",
+      "id": "integer-series-and-coefficients",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    coeff 0 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $a(0)=a(1)=1$ satisfying",
+      "id": "normalization",
+      "lean_fragment": "coeff 0 A = 1 →\n    coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(2n)[x^n]A(x)^{2n}=(2n-1)[x^n]A(x)^{2n+1}\\qquad(n>1).",
+      "id": "defining-diagonal",
+      "lean_fragment": "(∀ n : ℕ, 1 < n →\n      (2 * (n : ℤ)) * coeff n (A ^ (2 * n)) =\n        (2 * (n : ℤ) - 1) * coeff n (A ^ (2 * n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonnegative integer is Fibbinary if its binary expansion has no adjacent $1$ digits.",
+      "id": "fibbinary-witness",
+      "lean_fragment": "∃ f : ℕ, (f &&& (f >>> 1)) = 0 ∧ n = 2 * f + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $n>0$, $a(n)$ is odd if and only if $n=2f+1$ for some Fibbinary integer $f$.",
+      "id": "positive-index-parity",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n      (Odd (coeff n A) ↔ ∃ f : ℕ, (f &&& (f >>> 1)) = 0 ∧ n = 2 * f + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-408d14471e51ba68ddf374df6877eedc9483d240",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes both directions for every positive degree of the series selected by the two initial coefficients and the full quadratic power diagonal identity.",
+      "credit": "Paul D. Hanna is credited for the OEIS A397244 parity conjecture. The AUTHOR field dates the entry to 24 June 2026. The fixed TrureTuring theorem supplies the prior formal solution.",
+      "motivation": "The diagonal equation specifies an integer series whose parity support, according to the OEIS conjecture, has a binary description in terms of Fibbinary numbers.",
+      "statement": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ be the formal power series with $a(0)=a(1)=1$ satisfying\n$$\n(2n)[x^n]A(x)^{2n}=(2n-1)[x^n]A(x)^{2n+1}\\qquad(n>1).\n$$\nA nonnegative integer is Fibbinary if its binary expansion has no adjacent $1$ digits. The conjecture asserts that for every integer $n>0$, $a(n)$ is odd if and only if $n=2f+1$ for some Fibbinary integer $f$.",
+      "title": "Hanna’s Fibbinary parity conjecture for OEIS A397244"
+    },
+    "zh": {
+      "contribution": "Lean 目标对满足两个初值和完整对角系数等式的级数，逐一断言所有正次数上的奇系数与下标条件双向等价。",
+      "credit": "奇偶性猜想归于 OEIS A397244 的 Paul D. Hanna。AUTHOR 栏给出条目日期 2026 年 6 月 24 日。已有形式解答引用固定版本的 TrureTuring 声明。",
+      "motivation": "这条对角系数恒等式规定了一个整系数形式幂级数。OEIS 猜想用 Fibbinary 数的二进制性质刻画其中所有奇系数所在的正次数。",
+      "statement": "设 $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ 为形式幂级数，其初值为 $a(0)=a(1)=1$，并且满足\n$$\n(2n)[x^n]A(x)^{2n}=(2n-1)[x^n]A(x)^{2n+1}\\qquad(n>1).\n$$\n若一个非负整数的二进制展开中没有相邻的两个 $1$，就称它为 Fibbinary 数。猜想断言，对每个正整数 $n$，$a(n)$ 为奇数，当且仅当存在 Fibbinary 数 $f$ 使得 $n=2f+1$。",
+      "title": "Hanna 关于 OEIS A397244 的 Fibbinary 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121708-E1D9-HannaA397244FibbinaryParity",
+  "review_scope": {
+    "boundary_cases": "The definition starts at degree two, parity starts at degree one, and degree zero contributes only its initial coefficient. The witness f = 0 gives degree one.",
+    "correspondence": {
+      "conclusion": "For every positive degree, the integer coefficient is odd exactly when the degree equals twice some natural Fibbinary number plus one.",
+      "correspondence": "The frozen series and hypotheses match the pinned generatingSeries by generating_unique. The parity statement uses the range of A003714 as the natural Fibbinary witnesses.",
+      "definitions": "A is a formal power series over the integers, a(n) is its degree-n coefficient, and Fibbinary means that no adjacent binary bits are both one.",
+      "hypotheses": "Both initial coefficients are one, and the displayed equality holds for every natural degree greater than one with the indicated integer multipliers and natural exponents.",
+      "reviewer": "site-review-YQOWaDxWMMSVOcDxkDMBPvzmWhl-pfX8-yCnKnqjywo",
+      "scope": "The target covers the full first COMMENTS conjecture. The second COMMENTS paragraph on an asymptotic normalized limit is independently recorded. FORMULA (2) through (4) are stated as identities.",
+      "source_statement": "The first COMMENTS paragraph in the fixed OEIS snapshot gives the complete parity biconditional. NAME and FORMULA (1) specify the sequence together with EXAMPLE and PROG."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proposed solution fixes the TrureTuring revision and uses generating_unique, generatingSeries and hanna_conjecture_a397244 with the archived Fibbinary definition.",
+    "domains": "The coefficient ring is the integers, formal series degrees and exponents range over the natural numbers, and Fibbinary witnesses range over the nonnegative integers.",
+    "nonvacuity": "The pinned generating_equation provides a normalized series satisfying all defining assumptions. The pinned generating_unique says these assumptions identify that series.",
+    "preparer": "site-publication-408d14471e51ba68ddf374df6877eedc9483d240",
+    "reviewer": "site-review-YQOWaDxWMMSVOcDxkDMBPvzmWhl-pfX8-yCnKnqjywo",
+    "source_sha256": "9bed3c08167f1269243530f3a7ea534d09795561ac34c45478a3feb7b858083b",
+    "target_digest": "b9c0fe3dd4a83749b9c7c8ae91c43a04932fda1027d1b19cd1b10aec788655a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "First COMMENTS paragraph, beginning “Conjecture: for n > 0, a(n) is odd iff”. The defining identity is in NAME and FORMULA (1). EXAMPLE and the PARI initialization in PROG give a(0)=a(1)=1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for the conjecture recorded in OEIS A397244. The TrureTuring project proves both directions for all positive indices at the fixed revision cited below.",
+    "revision": "408d14471e51ba68ddf374df6877eedc9483d240",
+    "sha256": "9bed3c08167f1269243530f3a7ea534d09795561ac34c45478a3feb7b858083b"
+  },
+  "source_digest": "9bed3c08167f1269243530f3a7ea534d09795561ac34c45478a3feb7b858083b",
+  "sources": {
+    "README.md": {
+      "sha256": "9bed3c08167f1269243530f3a7ea534d09795561ac34c45478a3feb7b858083b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    coeff 0 A = 1 →\n    coeff 1 A = 1 →\n    (∀ n : ℕ, 1 < n →\n      (2 * (n : ℤ)) * coeff n (A ^ (2 * n)) =\n        (2 * (n : ℤ) - 1) * coeff n (A ^ (2 * n + 1))) →\n    ∀ n : ℕ, 0 < n →\n      (Odd (coeff n A) ↔ ∃ f : ℕ, (f &&& (f >>> 1)) = 0 ∧ n = 2 * f + 1)\n",
+    "state": "preparing",
+    "target_digest": "b9c0fe3dd4a83749b9c7c8ae91c43a04932fda1027d1b19cd1b10aec788655a0"
+  },
+  "target_id": "proposition"
+}
